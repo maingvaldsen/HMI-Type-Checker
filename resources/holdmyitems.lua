@@ -671,6 +671,7 @@ function keybind.isKeyPressed(keyCode) end
 
 
 ---@alias Vector3 number[]|{x:number, y:number, z:number} # {x, y, z}
+---@alias Vector2 number[]|{x:number, y:number} # {x, y}
 ---@alias RGBColor number[]|{r:number, g:number, b:number} # (0 - 1) per channel
 ---@alias ParticleAnchor "camera"|"view"|"screen"|"hand"|"arm"|"item"
 ---@alias ParticleFollow "free"|"attached"|"smooth"
@@ -693,6 +694,8 @@ function keybind.isKeyPressed(keyCode) end
 ---@field follow? ParticleFollow "free" = converted to world coords. "attached" = glued to the anchor. "smooth" = trails the anchor
 ---@field followSpeed? number Trailing speed when follow = "smooth"
 ---@field size? number Initial size
+---@field topLeft? Vector2 Top left corners individual position
+---@field topRight? Vector2 Top right corners individual position
 ---@field rotation? number Initial rotation
 ---@field spin? number Rotation speed
 ---@field color? RGBColor Color tint
@@ -708,6 +711,7 @@ function keybind.isKeyPressed(keyCode) end
 ---@field fadeOut? integer Fade-out duration in ticks
 ---@field growIn? integer Grow-in duration in ticks
 ---@field shrinkOut? integer Shrink-out duration in ticks
+---@field zIndex? integer Render order from -1000 to 1000. Higher renders above lower. Same index is sorted by depth
 ---@field data? table Custom per-particle data, readable with p.data in the ticker function
 ---@field ticker? (fun(p: Particle))|string Per-tick callback function
 
@@ -739,6 +743,7 @@ function keybind.isKeyPressed(keyCode) end
 ---@field blend ParticleBlend
 ---@field hand ParticleHand
 ---@field data table
+---@field zIndex integer Render order from -1000 to 1000. Higher renders above lower. Same index is sorted by depth
 local Particle = {}
 
 ---Kill the particle early
@@ -961,8 +966,6 @@ function Loader:load(script, context) end
 ---@field interactedMainHand boolean
 ---@field interactedOffHand boolean
 
----Container for all HMI variables
----@class context
 context = {}
 
 
@@ -970,3 +973,9 @@ context = {}
 ---Storage for persistant variables
 ---@class shared
 shared = {}
+
+
+
+---All hmi configs from the base pack and all other packs
+---@class config
+config = {}
